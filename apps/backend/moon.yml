@@ -1,0 +1,48 @@
+# https://moonrepo.dev/docs/config/project
+$schema: '../../.moon/cache/schemas/project.json'
+
+project:
+  name: 'backend'
+  description: 'Rust backend API'
+  channel: '#backend'
+  metadata:
+    tags:
+      - 'rust'
+      - 'api'
+
+language: 'rust'
+
+tasks:
+  build:
+    command: 'cargo build --release'
+    inputs:
+      - 'src/**/*'
+      - 'Cargo.toml'
+    outputs:
+      - 'target/release/todo-backend'
+
+  dev:
+    command: 'cargo run'
+    local: true
+    options:
+      persistent: true
+
+  check:
+    command: 'cargo check'
+
+  test:
+    command: 'cargo test'
+    inputs:
+      - 'src/**/*'
+      - 'Cargo.toml'
+
+  format:
+    command: 'cargo fmt'
+    inputs:
+      - 'src/**/*'
+
+  lint:
+    command: 'cargo clippy'
+    inputs:
+      - 'src/**/*'
+      - 'Cargo.toml'

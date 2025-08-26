@@ -1,0 +1,23 @@
+{
+  "name": "moonrepo-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Moon monorepo with Rust backend and React frontend",
+  "scripts": {
+    "dev": "moon run :dev",
+    "build": "moon run :build",
+    "check": "moon check --all",
+    "backend:dev": "moon run backend:dev",
+    "frontend:dev": "moon run frontend:dev",
+    "backend:build": "moon run backend:build",
+    "frontend:build": "moon run frontend:build"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "npm@10.9.3",
+  "engines": {
+    "node": "22.13.1"
+  }
+}

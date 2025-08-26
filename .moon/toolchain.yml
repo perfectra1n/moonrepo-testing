@@ -1,0 +1,11 @@
+# https://moonrepo.dev/docs/config/toolchain
+$schema: './cache/schemas/toolchain.json'
+
+node:
+  version: '22.13.1'
+  packageManager: 'npm'
+  npm:
+    version: '10.9.3'
+
+rust:
+  version: '1.84.0'

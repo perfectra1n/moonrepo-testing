@@ -1,0 +1,50 @@
+# https://moonrepo.dev/docs/config/project
+$schema: '../../.moon/cache/schemas/project.json'
+
+project:
+  name: 'frontend'
+  description: 'React TypeScript frontend'
+  channel: '#frontend'
+  metadata:
+    tags:
+      - 'react'
+      - 'typescript'
+      - 'vite'
+
+language: 'node'
+
+tasks:
+  dev:
+    command: 'npm run dev'
+    local: true
+    options:
+      persistent: true
+
+  build:
+    command: 'npm run build'
+    inputs:
+      - 'src/**/*'
+      - 'index.html'
+      - 'vite.config.ts'
+      - 'package.json'
+      - 'tsconfig.json'
+    outputs:
+      - 'dist/**/*'
+
+  preview:
+    command: 'npm run preview'
+    local: true
+    options:
+      persistent: true
+
+  lint:
+    command: 'npm run lint'
+    inputs:
+      - 'src/**/*'
+      - '.eslintrc.cjs'
+
+  typecheck:
+    command: 'tsc --noEmit'
+    inputs:
+      - 'src/**/*'
+      - 'tsconfig.json'
